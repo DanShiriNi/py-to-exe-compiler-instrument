@@ -24,11 +24,11 @@ PLUGIN_MODULE_MAP = {
     'dill': 'dill-compat',
     'pkg_resources': 'pkg-resources',
 
-    # Научные библиотеки (все используют плагин numpy)
+    # Научные библиотеки
     'numpy': 'numpy',
-    'scipy': 'numpy',
+    'scipy': 'numpy',          # scipy не имеет отдельного плагина, используем numpy
     'pandas': 'numpy',
-    'matplotlib': 'numpy',
+    'matplotlib': 'matplotlib', # теперь включается плагин matplotlib
     'xarray': 'numpy',
     'sklearn': 'numpy',
     'skimage': 'numpy',
@@ -39,26 +39,44 @@ PLUGIN_MODULE_MAP = {
     'PySide6': 'pyside6',
 
     # Прочие
-    'eventlet': 'eventlet',
+    'eventlet': 'eventlet',    # плагин eventlet (неофициальный, оставлен)
     'gevent': 'gevent',
     'gi': 'gi',
     'glfw': 'glfw',
-    'zmq': 'pyzmq',
+    'zmq': 'pyzmq',            # pyzmq – неофициальный, оставлен
     'pyzmq': 'pyzmq',
-    'tensorflow': 'tensorflow',
-    'torch': 'torch',
+    'tensorflow': 'tensorflow', # неофициальный, оставлен
+    'torch': 'torch',          # оставлен, но теперь с зависимостями (см. ниже)
     'torchvision': 'torch',
     'Pmw': 'pmw-freezer',
-    'ethereum': 'ethereum',
+    'ethereum': 'ethereum',    # неофициальный, оставлен
+
+    # Новые сопоставления из вашего списка
+    'webview': 'pywebview',
+    'transformers': 'transformers',
+    'spacy': 'spacy',
+    'playwright': 'playwright',
+    'kivy': 'kivy',
+    'pbr': 'pbr-compat',
 }
 
 PLUGIN_DEPENDENCIES = {
     'tensorflow': ['numpy'],
-    'torch': ['numpy'],
+    'torch': ['numpy', 'torch-hub', 'torch-jit'],  # при torch автоматически включаем torch-hub и torch-jit
 }
 
-# Полный список всех возможных плагинов
-ALL_PLUGINS = sorted(set(PLUGIN_MODULE_MAP.values()) | {'qt'})
+# Полный список всех возможных плагинов (из вашего перечня + существующие)
+ALL_PLUGINS = sorted(set({
+    # Из вашего списка (пакетные + некоторые фичи)
+    'delvewheel', 'implicit-imports', 'data-files', 'dll-files',
+    'anti-bloat', 'options-nanny', 'pylint-warnings', 'source-inclusion',
+    'upx', 'dill-compat', 'gevent', 'gi', 'glfw', 'kivy', 'matplotlib',
+    'multiprocessing', 'no-qt', 'pbr-compat', 'pkg-resources', 'playwright',
+    'pmw-freezer', 'pywebview', 'spacy', 'tk-inter', 'torch-hub', 'torch-jit',
+    'transformers', 'enum-compat', 'pyqt5', 'pyqt6', 'pyside2', 'pyside6',
+    # Существовавшие ранее (некоторые могут дублироваться, но set уберёт повторы)
+    'numpy', 'torch', 'eventlet', 'pyzmq', 'tensorflow', 'ethereum', 'qt'  # 'qt' можно оставить или убрать
+}))
 
 
 # ==========================================
